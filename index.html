@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食べて選ぶふるさと納税</title>
+<meta name="description" content="肉・海鮮・お米・果物を中心に、楽天ふるさと納税の返礼品を「目的」と「寄付額」で選べるようにまとめました。化粧品や家電もあります。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; color: #1c1917; background: #fff; line-height: 1.7; }
+  a { color: inherit; }
+  .pr { max-width: 1080px; margin: 0 auto; padding: 10px 20px; font-size: 13px; color: #78716c; text-align: center; }
+  header { position: sticky; top: 0; background: rgba(255,255,255,.96); border-bottom: 1px solid #f5f5f4; z-index: 10; }
+  .header-inner { max-width: 1080px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; }
+  .logo { font-size: 26px; font-weight: 800; letter-spacing: .02em; text-decoration: none; white-space: nowrap; }
+  .logo span { color: #ea580c; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 700; font-size: 15px; }
+  nav a { text-decoration: none; padding: 4px 2px; }
+  nav a:hover { color: #ea580c; }
+  main { max-width: 1080px; margin: 0 auto; padding: 0 20px 40px; }
+  .hero { background: linear-gradient(180deg, #fff7ed, #fff); border-radius: 28px; padding: 44px 28px; margin-top: 20px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center; }
+  .badge { display: inline-block; background: #ffedd5; color: #9a3412; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 6px 14px; margin-bottom: 16px; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.3; font-weight: 800; margin-bottom: 16px; }
+  .hero p.lead { color: #57534e; margin-bottom: 22px; }
+  .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 700; border-radius: 999px; padding: 12px 24px; }
+  .btn-primary { background: #ea580c; color: #fff; }
+  .btn-primary:hover { background: #c2410c; }
+  .btn-outline { background: #fff; border: 2px solid #ea580c; color: #ea580c; }
+  .hero-art { font-size: 64px; line-height: 1.4; text-align: center; }
+  section { padding-top: 56px; }
+  h2 { font-size: clamp(22px, 3.4vw, 30px); line-height: 1.4; font-weight: 800; margin-bottom: 10px; }
+  .section-lead { color: #57534e; margin-bottom: 22px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .card { background: #fff7ed; border-radius: 24px; padding: 24px; }
+  .card h3 { font-size: 21px; margin-bottom: 8px; }
+  .card p { color: #57534e; font-size: 15px; }
+  .tip { border-left: 4px solid #ea580c; padding-left: 12px; margin: 14px 0 16px; font-weight: 700; font-size: 15px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill { display: inline-block; background: #fff; border: 1px solid #fed7aa; border-radius: 999px; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 14px; }
+  .pill:hover { border-color: #ea580c; color: #ea580c; }
+  .price-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .price-card { display: block; background: #fff7ed; border-radius: 20px; padding: 22px; text-decoration: none; }
+  .price-card:hover { outline: 2px solid #ea580c; }
+  .price-card strong { display: block; font-size: 20px; margin-bottom: 6px; }
+  .price-card span { color: #57534e; font-size: 14px; }
+  .row-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .row-item { background: #fff7ed; border-radius: 20px; padding: 20px; }
+  .row-item h3 { font-size: 18px; margin-bottom: 4px; }
+  .row-item p { color: #57534e; font-size: 14px; margin-bottom: 14px; }
+  .note { color: #78716c; font-size: 14px; margin-top: 16px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; counter-reset: step; }
+  .step { background: #fff7ed; border-radius: 20px; padding: 22px; }
+  .step::before { counter-increment: step; content: "STEP " counter(step); display: block; color: #ea580c; font-weight: 800; margin-bottom: 8px; }
+  .step h3 { font-size: 18px; margin-bottom: 6px; }
+  .step p { color: #57534e; font-size: 15px; }
+  footer { border-top: 1px solid #f5f5f4; padding: 28px 20px 40px; text-align: center; color: #78716c; font-size: 13px; }
+  footer p { max-width: 900px; margin: 0 auto 8px; }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } .hero-art { font-size: 48px; } }
+</style>
+</head>
+<body>
+<p class="pr">当サイトは楽天アフィリエイトを利用した広告（PR）を含みます</p>
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">食べて選ぶ<span>ふるさと納税</span></a>
+    <nav>
+      <a href="#food">食品</a>
+      <a href="#price">寄付額で選ぶ</a>
+      <a href="#cosmetics">化粧品・日用品</a>
+      <a href="#appliances">家電</a>
+      <a href="#how">はじめての方へ</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <span class="badge">今年分の寄付は12月31日まで</span>
+      <h1>迷ったら、<br>まず食べものから。</h1>
+      <p class="lead">肉・海鮮・お米・果物を中心に、楽天ふるさと納税の返礼品を「目的」と「寄付額」で選べるようにまとめました。化粧品や家電もあります。</p>
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="#food">食品から選ぶ</a>
+        <a class="btn btn-outline" href="#price">寄付額で選ぶ</a>
+      </div>
+    </div>
+    <div class="hero-art" role="img" aria-label="ステーキ、いくら丼、ぶどう、炊きたてのご飯が並んだイラスト">🥩🍚🍇🎁</div>
+  </div>
+
+  <section id="food">
+    <h2>食品は「何に使うか」で選ぶと失敗しない</h2>
+    <p class="section-lead">ふるさと納税で満足度が高いのは、普段は買わない贅沢品と、毎日使う定番品。ボタンを押すと楽天ふるさと納税の該当返礼品一覧が開きます。</p>
+    <div class="grid">
+      <article class="card">
+        <h3>🥩 牛肉</h3>
+        <p>黒毛和牛のすき焼き用、ステーキ、普段使いの切り落としまで。</p>
+        <p class="tip">切り落とし・小分けは冷凍庫に入れやすく使い勝手◎</p>
+        <div class="pills">
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+黒毛和牛+切り落とし/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">黒毛和牛 切り落とし</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+ステーキ/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">ステーキ</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+すき焼き/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">すき焼き</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+ハンバーグ/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">ハンバーグ</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>🐖 豚肉・鶏肉</h3>
+        <p>量が多く日常の食費を減らしやすい定番ジャンル。</p>
+        <p class="tip">「小分け」「真空パック」で検索すると保存がラク</p>
+        <div class="pills">
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+豚肉+小分け/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">豚肉 小分け</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+鶏肉+もも/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">鶏肉 もも</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+ブランド豚/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">ブランド豚</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+ソーセージ/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">ソーセージ</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>🦀 海鮮</h3>
+        <p>いくら・カニ・ホタテなど、年末年始に人気の贅沢品。</p>
+        <p class="tip">年末着を狙うなら配送時期の記載を必ず確認</p>
+        <div class="pills">
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+いくら+醤油漬け/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">いくら 醤油漬け</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+ズワイガニ/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">ズワイガニ</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+ほたて/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">ほたて</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+うに/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">うに</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>🐟 うなぎ</h3>
+        <p>国産の蒲焼は個包装タイプが多く、ストックしやすい。</p>
+        <p class="tip">1尾あたりの重さと本数で比べると分かりやすい</p>
+        <div class="pills">
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+うなぎ+蒲焼+国産/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">うなぎ 蒲焼 国産</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+うなぎ+刻み/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">うなぎ 刻み</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>🍚 お米</h3>
+        <p>毎日食べるから節約効果が大きい。定期便も人気。</p>
+        <p class="tip">精米したての発送か、無洗米かもチェック</p>
+        <div class="pills">
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+米+10kg/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">米 10kg</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+米+定期便/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">米 定期便</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+無洗米/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">無洗米</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+パックご飯/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">パックご飯</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>🍊 果物</h3>
+        <p>旬の時期に産地から届く。先行予約で早めに締め切ることも。</p>
+        <p class="tip">発送時期が先の予約品は、受付期間内に申し込みを</p>
+        <div class="pills">
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+シャインマスカット/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">シャインマスカット</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+みかん/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">みかん</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+いちご/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">いちご</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+桃/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">桃</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>🍰 スイーツ・加工品</h3>
+        <p>アイス、チーズケーキ、ギフト向けの焼き菓子など。</p>
+        <p class="tip">冷凍品は届く日の冷凍庫の空きを確保</p>
+        <div class="pills">
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+アイス/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">アイス</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+チーズケーキ/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">チーズケーキ</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+焼き菓子/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">焼き菓子</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+コーヒー/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">コーヒー</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>📦 定期便</h3>
+        <p>1回の寄付で数か月にわたって届く。冷凍庫が小さい家に。</p>
+        <p class="tip">回数×1回の量で、総量を比べて選ぶ</p>
+        <div class="pills">
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+定期便+肉/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">定期便 肉</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+定期便+野菜/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">定期便 野菜</a>
+          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+定期便+フルーツ/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">定期便 フルーツ</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="price">
+    <h2>寄付額で選ぶ（食品）</h2>
+    <p class="section-lead">控除上限の残りに合わせて、寄付額の範囲で絞り込んだ一覧を開きます。端数が残ったら1万円以下の枠で調整するのがおすすめ。</p>
+    <div class="price-grid">
+      <a class="price-card" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+食品/?max=10000&amp;scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored"><strong>〜1万円</strong><span>端数の調整に。お米5kg、豚肉、スイーツなど</span></a>
+      <a class="price-card" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+食品/?min=10001&amp;max=20000&amp;scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored"><strong>1〜2万円</strong><span>和牛切り落とし、うなぎ、いくらの定番帯</span></a>
+      <a class="price-card" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+食品/?min=20001&amp;max=30000&amp;scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored"><strong>2〜3万円</strong><span>カニ、ブランド牛、果物の詰め合わせ</span></a>
+      <a class="price-card" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+食品/?min=30001&amp;scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored"><strong>3万円〜</strong><span>定期便、大容量セット、高級食材</span></a>
+    </div>
+  </section>
+
+  <section id="cosmetics">
+    <h2>化粧品・日用品</h2>
+    <p class="section-lead">毎月買うものを返礼品にすると、家計の節約効果がはっきり見えます。</p>
+    <div class="row-list">
+      <div class="row-item"><h3>スキンケア・化粧品</h3><p>化粧水、美容液、オールインワンなど</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+化粧品+スキンケア/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
+      <div class="row-item"><h3>シャンプー・ボディケア</h3><p>詰め替え用の大容量セットが便利</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+シャンプー/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
+      <div class="row-item"><h3>トイレットペーパー・ティッシュ</h3><p>かさばる日用品こそ届けてもらうとラク</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+トイレットペーパー/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
+      <div class="row-item"><h3>タオル</h3><p>今治などの産地タオルは定番人気</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+タオル/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
+    </div>
+  </section>
+
+  <section id="appliances">
+    <h2>家電</h2>
+    <p class="section-lead">地場産品のルールがあるため、家電は製造拠点のある自治体に限られます。寄付額が大きくなるので上限額を先に確認しましょう。</p>
+    <div class="row-list">
+      <div class="row-item"><h3>ドライヤー・美容家電</h3><p>人気の美容家電は受付再開を待つ人も</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+ドライヤー/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
+      <div class="row-item"><h3>炊飯器・調理家電</h3><p>ふるさと納税のお米とセットで選ぶのも</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+炊飯器/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
+      <div class="row-item"><h3>掃除機</h3><p>コードレス・スティックタイプが中心</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+掃除機/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
+      <div class="row-item"><h3>テレビ・パソコン</h3><p>寄付額が大きいので上限額に余裕がある方向け</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+テレビ/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
+    </div>
+    <p class="note">家電は在庫切れ・受付終了が多いジャンルです。寄付前に返礼品ページで最新の受付状況をご確認ください。</p>
+  </section>
+
+  <section id="how">
+    <h2>はじめての方へ：3ステップで完了</h2>
+    <p class="section-lead">年収や家族構成で控除の上限額が変わります。上限を超えた分は自己負担になるので、最初に確認しておきましょう。</p>
+    <div class="steps">
+      <div class="step"><h3>上限額を調べる</h3><p>源泉徴収票を手元に、楽天ふるさと納税などのシミュレーターで控除上限額の目安を確認します。</p></div>
+      <div class="step"><h3>返礼品を選んで寄付</h3><p>今年の控除に入るのは12月31日までの寄付です。年末は混み合うので早めの手続きがおすすめ。</p></div>
+      <div class="step"><h3>控除の手続きをする</h3><p>確定申告が不要な会社員で寄付先が5自治体以内なら、ワンストップ特例の申請書を翌年1月10日（必着）までに各自治体へ。それ以外は確定申告をします。</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>当サイトは楽天アフィリエイトプログラムを利用しており、リンク先で寄付が行われた場合に紹介料を受け取ることがあります。掲載内容は作成時点の情報です。寄付額・在庫・配送時期などは各返礼品ページでご確認ください。</p>
+  <p>控除額や手続きの詳細は、総務省ふるさと納税ポータルサイトやお住まいの自治体の案内をご確認ください。</p>
+  <p>© 食べて選ぶふるさと納税</p>
+</footer>
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
