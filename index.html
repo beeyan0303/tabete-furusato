@@ -7,236 +7,316 @@
 <meta name="description" content="肉・海鮮・お米・果物を中心に、楽天ふるさと納税の返礼品を「目的」と「寄付額」で選べるようにまとめました。化粧品や家電もあります。">
 <meta name="google-site-verification" content="Xyx603ca8dnxIFFl9lxYkZMPbtQLDNEm39ezpQ6wl8U" />
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; color: #1c1917; background: #fff; line-height: 1.7; }
-  a { color: inherit; }
-  .pr { max-width: 1080px; margin: 0 auto; padding: 10px 20px; font-size: 13px; color: #78716c; text-align: center; }
-  header { position: sticky; top: 0; background: rgba(255,255,255,.96); border-bottom: 1px solid #f5f5f4; z-index: 10; }
-  .header-inner { max-width: 1080px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; }
-  .logo { font-size: 26px; font-weight: 800; letter-spacing: .02em; text-decoration: none; white-space: nowrap; }
-  .logo span { color: #ea580c; }
-  nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 700; font-size: 15px; }
-  nav a { text-decoration: none; padding: 4px 2px; }
-  nav a:hover { color: #ea580c; }
-  main { max-width: 1080px; margin: 0 auto; padding: 0 20px 40px; }
-  .hero { background: linear-gradient(180deg, #fff7ed, #fff); border-radius: 28px; padding: 44px 28px; margin-top: 20px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center; }
-  .badge { display: inline-block; background: #ffedd5; color: #9a3412; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 6px 14px; margin-bottom: 16px; }
-  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.3; font-weight: 800; margin-bottom: 16px; }
-  .hero p.lead { color: #57534e; margin-bottom: 22px; }
-  .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; text-decoration: none; font-weight: 700; border-radius: 999px; padding: 12px 24px; }
-  .btn-primary { background: #ea580c; color: #fff; }
-  .btn-primary:hover { background: #c2410c; }
-  .btn-outline { background: #fff; border: 2px solid #ea580c; color: #ea580c; }
-  .hero-art { font-size: 64px; line-height: 1.4; text-align: center; }
-  section { padding-top: 56px; }
-  h2 { font-size: clamp(22px, 3.4vw, 30px); line-height: 1.4; font-weight: 800; margin-bottom: 10px; }
-  .section-lead { color: #57534e; margin-bottom: 22px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-  .card { background: #fff7ed; border-radius: 24px; padding: 24px; }
-  .card h3 { font-size: 21px; margin-bottom: 8px; }
-  .card p { color: #57534e; font-size: 15px; }
-  .tip { border-left: 4px solid #ea580c; padding-left: 12px; margin: 14px 0 16px; font-weight: 700; font-size: 15px; }
-  .pills { display: flex; flex-wrap: wrap; gap: 10px; }
-  .pill { display: inline-block; background: #fff; border: 1px solid #fed7aa; border-radius: 999px; padding: 8px 16px; text-decoration: none; font-weight: 700; font-size: 14px; }
-  .pill:hover { border-color: #ea580c; color: #ea580c; }
-  .price-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-  .price-card { display: block; background: #fff7ed; border-radius: 20px; padding: 22px; text-decoration: none; }
-  .price-card:hover { outline: 2px solid #ea580c; }
-  .price-card strong { display: block; font-size: 20px; margin-bottom: 6px; }
-  .price-card span { color: #57534e; font-size: 14px; }
-  .row-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-  .row-item { background: #fff7ed; border-radius: 20px; padding: 20px; }
-  .row-item h3 { font-size: 18px; margin-bottom: 4px; }
-  .row-item p { color: #57534e; font-size: 14px; margin-bottom: 14px; }
-  .note { color: #78716c; font-size: 14px; margin-top: 16px; }
-  .steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; counter-reset: step; }
-  .step { background: #fff7ed; border-radius: 20px; padding: 22px; }
-  .step::before { counter-increment: step; content: "STEP " counter(step); display: block; color: #ea580c; font-weight: 800; margin-bottom: 8px; }
-  .step h3 { font-size: 18px; margin-bottom: 6px; }
-  .step p { color: #57534e; font-size: 15px; }
-  footer { border-top: 1px solid #f5f5f4; padding: 28px 20px 40px; text-align: center; color: #78716c; font-size: 13px; }
-  footer p { max-width: 900px; margin: 0 auto 8px; }
-  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } .hero-art { font-size: 48px; } }
+:root{--orange:#F25C29;--red:#E8442E;--yellow:#FFC531;--ink:#1A1512;--cream:#FFF7D6;--cream2:#FFF3C4;--paper:#FFFDF5;--brown:#241D18}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.site-header{position:sticky;top:0;background:var(--cream);border-bottom:2px solid var(--ink);z-index:30;padding:14px 0 12px}
+.logo{font-size:30px;font-weight:900;letter-spacing:.02em;text-decoration:none;display:block;line-height:1.2}
+.logo b{color:var(--orange)}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.nav a{display:block;background:#fff;border:2px solid var(--ink);border-radius:10px;text-align:center;padding:10px 4px;font-weight:800;text-decoration:none;font-size:16px}
+.nav a:hover{background:#FFF1D6}
+.hero{padding:26px 0 10px;text-align:left}
+.countdown{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px;margin-bottom:14px}
+.countdown strong{font-size:20px;color:var(--red)}
+.hero h1{font-size:40px;line-height:1.25;font-weight:900}
+.hero h1 span{color:var(--orange)}
+.hero p.lead{margin:16px 0 20px;font-size:17px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--orange);color:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px 20px;font-weight:900;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.hero-illu{margin:22px auto 6px;display:block}
+section{padding:28px 0;border-top:2px solid var(--ink)}
+section:first-of-type{border-top:none}
+h2{font-size:28px;font-weight:900;margin-bottom:8px}
+h2 .no{color:var(--orange)}
+.sec-lead{margin-bottom:18px;font-size:15px}
+h3{font-size:21px;font-weight:900;margin:26px 0 6px}
+h3 small{display:block;font-size:13px;color:#6b5d52;font-weight:700}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px;box-shadow:6px 6px 0 var(--orange);margin-bottom:16px}
+label{display:block;font-weight:800;margin:18px 0 6px}
+label .hint{font-weight:400;font-size:13px;color:#6b5d52;display:block}
+input[type=number]{width:100%;padding:12px;border:2px solid var(--ink);border-radius:12px;font-size:18px;background:#fff}
+.input-unit{display:flex;align-items:center;gap:8px}
+.input-unit span{font-weight:800;white-space:nowrap}
+.seg{display:flex;gap:10px}
+.seg button{flex:1;padding:12px 8px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--orange);color:#fff}
+.stepper{display:flex;align-items:center;gap:12px;margin:8px 0}
+.stepper button{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:#fff;font-size:22px;font-weight:900;cursor:pointer}
+.stepper .count{font-size:20px;font-weight:900;min-width:24px;text-align:center}
+.stepper .cap{font-size:14px}
+.hist-link{font-size:14px;font-weight:700}
+.result{background:#FFF1D6;border:2px solid var(--ink);border-radius:16px;padding:20px;text-align:center;margin-top:22px}
+.result .amount{font-size:40px;font-weight:900;color:var(--red)}
+.result .amount small{font-size:20px}
+.note{font-size:13px;color:#6b5d52;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chips a{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 14px;font-weight:800;text-decoration:none}
+.check{list-style:none}
+.check li{padding:10px 0 10px 34px;position:relative;border-bottom:1px solid #e5d9b8}
+.check li::before{content:"✓";position:absolute;left:4px;top:10px;width:22px;height:22px;border:2px solid var(--ink);border-radius:50%;text-align:center;line-height:20px;font-weight:900;background:#fff}
+.row-card{background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.row-item{display:flex;gap:14px;align-items:center;padding:18px;border-bottom:1px solid var(--ink)}
+.row-item:last-child{border-bottom:none}
+.row-item .icon{flex:0 0 64px;height:64px}
+.row-item .txt{flex:1}
+.row-item .txt b{font-size:17px;display:block}
+.row-item .txt span{font-size:13px;color:#6b5d52}
+.mini-btn{background:var(--orange);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:8px 14px;font-weight:900;text-decoration:none;white-space:nowrap}
+.steps{list-style:none;counter-reset:s}
+.steps li{position:relative;padding:0 0 28px 64px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:var(--orange);color:#fff;font-size:24px;font-weight:900;text-align:center;line-height:46px;border:2px solid var(--ink)}
+.steps li::after{content:"";position:absolute;left:22px;top:48px;bottom:0;width:3px;background:var(--orange)}
+.steps li:last-child::after{display:none}
+.steps h3{margin:4px 0 4px}
+footer{background:var(--brown);color:#fff;padding:36px 0 90px;font-size:14px}
+footer p{margin-bottom:16px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:14px 22px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+dialog{border:2px solid var(--ink);border-radius:20px;padding:0;max-width:560px;width:calc(100vw - 32px);box-shadow:8px 8px 0 rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlg-body{padding:22px}
+.dlg-body h2{font-size:22px}
+.dlg-close{float:right;border:2px solid var(--ink);background:#fff;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
+.wheel{height:190px;overflow-y:auto;border:2px solid var(--ink);border-radius:12px;background:#111;margin:14px 0;scroll-snap-type:y mandatory}
+.wheel button{display:block;width:100%;padding:12px;background:transparent;color:#fff;border:none;font-size:18px;font-weight:800;cursor:pointer;scroll-snap-align:center}
+.wheel button[aria-selected="true"]{background:var(--orange);font-size:22px}
+.cat-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.cat-chips button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer}
+.cat-chips button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.dlg-range{font-weight:800;text-align:center}
+.dlg-search{display:block;text-align:center;margin-top:12px}
+@media(max-width:560px){.hero h1{font-size:32px}.logo{font-size:26px}h2{font-size:24px}}
 </style>
 </head>
 <body>
-<p class="pr">当サイトは楽天アフィリエイトを利用した広告（PR）を含みます</p>
-<header>
-  <div class="header-inner">
-    <a class="logo" href="#">食べて選ぶ<span>ふるさと納税</span></a>
-    <nav>
-      <a href="#food">食品</a>
-      <a href="#price">寄付額で選ぶ</a>
-      <a href="#cosmetics">化粧品・日用品</a>
-      <a href="#appliances">家電</a>
-      <a href="#how">はじめての方へ</a>
-    </nav>
-  </div>
-</header>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="#">食べて選ぶ<b>ふるさと納税</b></a>
+<nav class="nav" aria-label="ページ内メニュー">
+<a href="#calc">上限額を計算</a><a href="#yearend">年末のおすすめ</a><a href="#food">食べもの</a>
+<a href="#budget" id="nav-budget">寄付額から</a><a href="#daily">日用品・化粧品</a><a href="#appliances">家電</a>
+</nav></div></header>
+
 <main>
-  <div class="hero">
-    <div>
-      <span class="badge">今年分の寄付は12月31日まで</span>
-      <h1>迷ったら、<br>まず食べものから。</h1>
-      <p class="lead">肉・海鮮・お米・果物を中心に、楽天ふるさと納税の返礼品を「目的」と「寄付額」で選べるようにまとめました。化粧品や家電もあります。</p>
-      <div class="hero-buttons">
-        <a class="btn btn-primary" href="#food">食品から選ぶ</a>
-        <a class="btn btn-outline" href="#price">寄付額で選ぶ</a>
-      </div>
-    </div>
-    <div class="hero-art" role="img" aria-label="ステーキ、いくら丼、ぶどう、炊きたてのご飯が並んだイラスト">🥩🍚🍇🎁</div>
-  </div>
+<section class="hero"><div class="wrap">
+<p class="countdown">2026年分のしめきりまで あと<strong id="days-left">19</strong>日</p>
+<h1>年内の寄付、<br><span>まだ間に合います。</span></h1>
+<p class="lead">迷ったら、まず冷凍庫の空きを見てから。肉・海鮮・お米・果物を中心に、楽天ふるさと納税で探しやすいようにまとめています。</p>
+<div class="cta-row"><a class="btn" href="#calc">上限額を計算する</a><a class="btn ghost" href="#yearend">年末のおすすめを見る</a></div>
+<svg class="hero-illu" role="img" aria-label="ステーキ、いくら丼、ぶどう、ご飯が並んだイラスト" viewBox="0 0 720 260" width="720" height="260">
+<rect x="20" y="60" width="200" height="140" rx="70" fill="#fff" stroke="#1A1512" stroke-width="4"/>
+<rect x="55" y="95" width="130" height="70" rx="18" fill="#B4552D" stroke="#1A1512" stroke-width="4"/>
+<path d="M70 110h100M70 130h100M70 150h100" stroke="#7A2E14" stroke-width="5"/>
+<rect x="250" y="60" width="200" height="140" rx="70" fill="#2B2118" stroke="#1A1512" stroke-width="4"/>
+<circle cx="300" cy="120" r="12" fill="#F25C29"/><circle cx="330" cy="105" r="12" fill="#F25C29"/><circle cx="360" cy="120" r="12" fill="#F25C29"/><circle cx="315" cy="140" r="12" fill="#FF7A45"/><circle cx="350" cy="140" r="12" fill="#FF7A45"/><circle cx="385" cy="135" r="12" fill="#F25C29"/>
+<rect x="480" y="60" width="200" height="140" rx="70" fill="#fff" stroke="#1A1512" stroke-width="4"/>
+<circle cx="540" cy="110" r="18" fill="#7B4BA6"/><circle cx="575" cy="95" r="18" fill="#9B6BC4"/><circle cx="610" cy="110" r="18" fill="#7B4BA6"/><circle cx="557" cy="140" r="18" fill="#9B6BC4"/><circle cx="592" cy="140" r="18" fill="#7B4BA6"/>
+<text x="360" y="240" text-anchor="middle" font-size="22" font-weight="900" fill="#1A1512">返礼品</text>
+</svg>
+</div></section>
 
-  <section id="food">
-    <h2>食品は「何に使うか」で選ぶと失敗しない</h2>
-    <p class="section-lead">ふるさと納税で満足度が高いのは、普段は買わない贅沢品と、毎日使う定番品。ボタンを押すと楽天ふるさと納税の該当返礼品一覧が開きます。</p>
-    <div class="grid">
-      <article class="card">
-        <h3>🥩 牛肉</h3>
-        <p>黒毛和牛のすき焼き用、ステーキ、普段使いの切り落としまで。</p>
-        <p class="tip">切り落とし・小分けは冷凍庫に入れやすく使い勝手◎</p>
-        <div class="pills">
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+黒毛和牛+切り落とし/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">黒毛和牛 切り落とし</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+ステーキ/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">ステーキ</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+すき焼き/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">すき焼き</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+ハンバーグ/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">ハンバーグ</a>
-        </div>
-      </article>
-      <article class="card">
-        <h3>🐖 豚肉・鶏肉</h3>
-        <p>量が多く日常の食費を減らしやすい定番ジャンル。</p>
-        <p class="tip">「小分け」「真空パック」で検索すると保存がラク</p>
-        <div class="pills">
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+豚肉+小分け/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">豚肉 小分け</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+鶏肉+もも/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">鶏肉 もも</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+ブランド豚/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">ブランド豚</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+ソーセージ/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">ソーセージ</a>
-        </div>
-      </article>
-      <article class="card">
-        <h3>🦀 海鮮</h3>
-        <p>いくら・カニ・ホタテなど、年末年始に人気の贅沢品。</p>
-        <p class="tip">年末着を狙うなら配送時期の記載を必ず確認</p>
-        <div class="pills">
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+いくら+醤油漬け/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">いくら 醤油漬け</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+ズワイガニ/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">ズワイガニ</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+ほたて/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">ほたて</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+うに/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">うに</a>
-        </div>
-      </article>
-      <article class="card">
-        <h3>🐟 うなぎ</h3>
-        <p>国産の蒲焼は個包装タイプが多く、ストックしやすい。</p>
-        <p class="tip">1尾あたりの重さと本数で比べると分かりやすい</p>
-        <div class="pills">
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+うなぎ+蒲焼+国産/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">うなぎ 蒲焼 国産</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+うなぎ+刻み/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">うなぎ 刻み</a>
-        </div>
-      </article>
-      <article class="card">
-        <h3>🍚 お米</h3>
-        <p>毎日食べるから節約効果が大きい。定期便も人気。</p>
-        <p class="tip">精米したての発送か、無洗米かもチェック</p>
-        <div class="pills">
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+米+10kg/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">米 10kg</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+米+定期便/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">米 定期便</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+無洗米/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">無洗米</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+パックご飯/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">パックご飯</a>
-        </div>
-      </article>
-      <article class="card">
-        <h3>🍊 果物</h3>
-        <p>旬の時期に産地から届く。先行予約で早めに締め切ることも。</p>
-        <p class="tip">発送時期が先の予約品は、受付期間内に申し込みを</p>
-        <div class="pills">
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+シャインマスカット/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">シャインマスカット</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+みかん/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">みかん</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+いちご/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">いちご</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+桃/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">桃</a>
-        </div>
-      </article>
-      <article class="card">
-        <h3>🍰 スイーツ・加工品</h3>
-        <p>アイス、チーズケーキ、ギフト向けの焼き菓子など。</p>
-        <p class="tip">冷凍品は届く日の冷凍庫の空きを確保</p>
-        <div class="pills">
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+アイス/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">アイス</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+チーズケーキ/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">チーズケーキ</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+焼き菓子/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">焼き菓子</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+コーヒー/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">コーヒー</a>
-        </div>
-      </article>
-      <article class="card">
-        <h3>📦 定期便</h3>
-        <p>1回の寄付で数か月にわたって届く。冷凍庫が小さい家に。</p>
-        <p class="tip">回数×1回の量で、総量を比べて選ぶ</p>
-        <div class="pills">
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+定期便+肉/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">定期便 肉</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+定期便+野菜/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">定期便 野菜</a>
-          <a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+定期便+フルーツ/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">定期便 フルーツ</a>
-        </div>
-      </article>
-    </div>
-  </section>
+<section id="calc"><div class="wrap">
+<h2>まず、上限額の目安を出す</h2>
+<p class="sec-lead">会社員（給与収入のみ）向けのかんたん計算です。2026年中の寄付について、今年の年収の見込みで計算します。</p>
+<div class="card">
+<label for="income">今年の年収（額面・見込み）<span class="hint">ボーナス込み、税金などが引かれる前の金額</span></label>
+<div class="input-unit"><input type="number" id="income" value="500" min="0" inputmode="numeric"><span>万円</span></div>
+<label>配偶者控除</label>
+<div class="seg" role="group" aria-label="配偶者控除">
+<button type="button" id="spouse-no" aria-pressed="true">なし・独身</button>
+<button type="button" id="spouse-yes" aria-pressed="false">あり（配偶者の収入が少ない）</button>
+</div>
+<p class="note">共働きで配偶者に収入がある場合は「なし」</p>
+<label>扶養している子ども・家族</label>
+<div class="stepper"><button type="button" id="depA-minus" aria-label="16〜18歳などを減らす">−</button><span class="count" id="depA-count">0</span><span class="cap">人：16〜18歳、23歳以上の家族</span><button type="button" id="depA-plus" aria-label="16〜18歳などを増やす">＋</button></div>
+<div class="stepper"><button type="button" id="depB-minus" aria-label="19〜22歳を減らす">−</button><span class="count" id="depB-count">0</span><span class="cap">人：19〜22歳（大学生など）</span><button type="button" id="depB-plus" aria-label="19〜22歳を増やす">＋</button></div>
+<p class="note">15歳以下の子どもは控除の対象外なので数えません</p>
+<label for="social">社会保険料（年額）<span class="hint">空欄なら年収の15%で計算。源泉徴収票の「社会保険料等の金額」があればその数字を</span></label>
+<div class="input-unit"><input type="number" id="social" min="0" inputmode="numeric" placeholder="15"><span>万円</span></div>
+<label>今年すでに寄付した額<span class="hint">各サイトの履歴を開いて、今年の寄付の合計を入れてください。入れた金額はこの端末のブラウザにだけ保存されます。</span></label>
+<div id="donated-fields"></div>
+<div class="input-unit" style="margin-top:10px"><span>合計</span><strong id="donated-total">0円</strong></div>
+<div class="stepper" style="margin-top:16px"><button type="button" id="city-minus" aria-label="自治体数を減らす">−</button><span class="count" id="city-count">0</span><span class="cap">自治体に寄付した</span><button type="button" id="city-plus" aria-label="自治体数を増やす">＋</button></div>
+<p class="note" id="onestop-note">ワンストップ特例はあと5自治体まで使えます（同じ自治体は何回でも1つ）</p>
+<div class="result"><p>あなたの上限額の目安</p><p class="amount"><span id="limit-amount">61,000</span><small>円</small></p><p>この金額までなら、自己負担は2,000円ですみます</p>
+<p style="margin-top:14px"><button type="button" class="btn" id="search-by-limit">この金額で返礼品を探す</button></p></div>
+<p class="note">住宅ローン控除・医療費控除・iDeCoなどがある人は、上限額が下がることがあります。<br>あくまで目安です。ぎりぎりまで寄付するより、少し余裕を残すのが安心です。</p>
+</div></div></section>
 
-  <section id="price">
-    <h2>寄付額で選ぶ（食品）</h2>
-    <p class="section-lead">控除上限の残りに合わせて、寄付額の範囲で絞り込んだ一覧を開きます。端数が残ったら1万円以下の枠で調整するのがおすすめ。</p>
-    <div class="price-grid">
-      <a class="price-card" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+食品/?max=10000&amp;scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored"><strong>〜1万円</strong><span>端数の調整に。お米5kg、豚肉、スイーツなど</span></a>
-      <a class="price-card" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+食品/?min=10001&amp;max=20000&amp;scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored"><strong>1〜2万円</strong><span>和牛切り落とし、うなぎ、いくらの定番帯</span></a>
-      <a class="price-card" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+食品/?min=20001&amp;max=30000&amp;scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored"><strong>2〜3万円</strong><span>カニ、ブランド牛、果物の詰め合わせ</span></a>
-      <a class="price-card" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+食品/?min=30001&amp;scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored"><strong>3万円〜</strong><span>定期便、大容量セット、高級食材</span></a>
-    </div>
-  </section>
+<section id="yearend"><div class="wrap">
+<h2>年末に頼むなら、この3つ</h2>
+<p class="sec-lead">年越しやお正月に食べたいなら、寄付する前に「お届け時期」を必ず見てください。人気品は年内着の受付が早めに終わります。</p>
+<div class="card">
+<h3>年末の定番<small>いくら・カニ・ホタテ</small></h3>
+<p>お正月の食卓がいちばん華やかになるジャンル。いくらは小分けパックだと、少しずつ使えて冷凍庫でも場所をとりません。カニはボイル済みか生か、殻つきか剥き身かで手間がまったく違います。</p>
+<svg role="img" aria-label="いくら・カニ・ホタテのイラスト" viewBox="0 0 720 170" width="720" height="170" style="margin:12px 0">
+<rect x="20" y="30" width="200" height="110" rx="55" fill="#2B2118" stroke="#1A1512" stroke-width="4"/><circle cx="90" cy="80" r="11" fill="#F25C29"/><circle cx="120" cy="65" r="11" fill="#F25C29"/><circle cx="150" cy="80" r="11" fill="#F25C29"/><circle cx="105" cy="100" r="11" fill="#FF7A45"/><circle cx="140" cy="100" r="11" fill="#FF7A45"/>
+<path d="M260 120 Q300 40 340 120 Q380 40 420 120" fill="none" stroke="#E8442E" stroke-width="16" stroke-linecap="round"/>
+<circle cx="520" cy="85" r="46" fill="#F5E6C8" stroke="#1A1512" stroke-width="4"/><path d="M490 85a30 30 0 0 1 60 0z" fill="#F2C14E" stroke="#1A1512" stroke-width="3"/>
+</svg>
+<div class="chips" data-chips="いくら 小分け|ズワイガニ ボイル|ほたて 貝柱"></div>
+<h3>頼む前のチェック</h3>
+<ul class="check">
+<li>お届け時期に「年内」「12月中」と書いてあるか</li>
+<li>冷凍庫に入るサイズか（箱の大きさも見る）</li>
+<li>受け取れる日に届くか（日時指定できるか）</li>
+<li>控除の上限額を超えていないか</li>
+</ul>
+<div class="chips" data-chips="年内発送|すき焼き 肉|年越しそば"></div>
+</div></div></section>
 
-  <section id="cosmetics">
-    <h2>化粧品・日用品</h2>
-    <p class="section-lead">毎月買うものを返礼品にすると、家計の節約効果がはっきり見えます。</p>
-    <div class="row-list">
-      <div class="row-item"><h3>スキンケア・化粧品</h3><p>化粧水、美容液、オールインワンなど</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+化粧品+スキンケア/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
-      <div class="row-item"><h3>シャンプー・ボディケア</h3><p>詰め替え用の大容量セットが便利</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+シャンプー/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
-      <div class="row-item"><h3>トイレットペーパー・ティッシュ</h3><p>かさばる日用品こそ届けてもらうとラク</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+トイレットペーパー/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
-      <div class="row-item"><h3>タオル</h3><p>今治などの産地タオルは定番人気</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+タオル/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
-    </div>
-  </section>
+<section id="food"><div class="wrap">
+<h2>食べもので選ぶ</h2>
+<p class="sec-lead">ちょっといいものと、毎日のもの。両方を少しずつ頼むのがいちばん満足度が高いです。気になる言葉を押すと、楽天ふるさと納税の一覧が開きます。</p>
+<div id="food-list"></div>
+</div></section>
 
-  <section id="appliances">
-    <h2>家電</h2>
-    <p class="section-lead">地場産品のルールがあるため、家電は製造拠点のある自治体に限られます。寄付額が大きくなるので上限額を先に確認しましょう。</p>
-    <div class="row-list">
-      <div class="row-item"><h3>ドライヤー・美容家電</h3><p>人気の美容家電は受付再開を待つ人も</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+ドライヤー/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
-      <div class="row-item"><h3>炊飯器・調理家電</h3><p>ふるさと納税のお米とセットで選ぶのも</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+炊飯器/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
-      <div class="row-item"><h3>掃除機</h3><p>コードレス・スティックタイプが中心</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+掃除機/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
-      <div class="row-item"><h3>テレビ・パソコン</h3><p>寄付額が大きいので上限額に余裕がある方向け</p><a class="pill" href="https://search.rakuten.co.jp/search/mall/ふるさと納税+テレビ/?scid=af_sp_etc&amp;sc2id=af_101_0_0" target="_blank" rel="noopener sponsored">一覧を見る</a></div>
-    </div>
-    <p class="note">家電は在庫切れ・受付終了が多いジャンルです。寄付前に返礼品ページで最新の受付状況をご確認ください。</p>
-  </section>
+<section id="daily"><div class="wrap">
+<h2>日用品・化粧品</h2>
+<p class="sec-lead">トイレットペーパーや洗剤みたいな「どうせ買うもの」は、届くとかなり助かります。かさばるので置き場所だけ先に確保を。</p>
+<div class="row-card" id="daily-list"></div>
+</div></section>
 
-  <section id="how">
-    <h2>はじめての方へ：3ステップで完了</h2>
-    <p class="section-lead">年収や家族構成で控除の上限額が変わります。上限を超えた分は自己負担になるので、最初に確認しておきましょう。</p>
-    <div class="steps">
-      <div class="step"><h3>上限額を調べる</h3><p>源泉徴収票を手元に、楽天ふるさと納税などのシミュレーターで控除上限額の目安を確認します。</p></div>
-      <div class="step"><h3>返礼品を選んで寄付</h3><p>今年の控除に入るのは12月31日までの寄付です。年末は混み合うので早めの手続きがおすすめ。</p></div>
-      <div class="step"><h3>控除の手続きをする</h3><p>確定申告が不要な会社員で寄付先が5自治体以内なら、ワンストップ特例の申請書を翌年1月10日（必着）までに各自治体へ。それ以外は確定申告をします。</p></div>
-    </div>
-  </section>
+<section id="appliances"><div class="wrap">
+<h2>家電</h2>
+<p class="sec-lead">家電は、工場などがある自治体の返礼品に限られます。寄付額が大きいので、上限額に余裕がある人向けです。</p>
+<div class="row-card" id="appliance-list"></div>
+<p class="note" style="margin-top:14px">在庫切れや受付終了になりやすいジャンルです。寄付する前に返礼品ページで受付状況を見てください。</p>
+</div></section>
+
+<section id="guide"><div class="wrap">
+<h2>はじめての人へ</h2>
+<p class="sec-lead">やることは3つだけ。いちばん大事なのは、最初に上限額を確認することです。超えた分は自己負担になります。</p>
+<ol class="steps">
+<li><h3>上限額を調べる</h3><p>このページ上の「上限額の目安」で計算できます。住宅ローン控除などがある人は、源泉徴収票を見ながら詳しいシミュレーターでも確認を。</p></li>
+<li><h3>返礼品を選んで寄付する</h3><p>今年の控除になるのは12月31日までの寄付です。大晦日は決済が混み合うので、余裕をもって。</p></li>
+<li><h3>控除の手続きをする</h3><p>会社員で確定申告をしない人、かつ寄付先が5自治体以内なら「ワンストップ特例」が使えます。申請書は翌年1月10日（必着）までに各自治体へ。それ以外の人は確定申告をします。</p></li>
+</ol>
+</div></section>
 </main>
-<footer>
-  <p>当サイトは楽天アフィリエイトプログラムを利用しており、リンク先で寄付が行われた場合に紹介料を受け取ることがあります。掲載内容は作成時点の情報です。寄付額・在庫・配送時期などは各返礼品ページでご確認ください。</p>
-  <p>控除額や手続きの詳細は、総務省ふるさと納税ポータルサイトやお住まいの自治体の案内をご確認ください。</p>
-  <p>© 食べて選ぶふるさと納税</p>
-</footer>
+
+<footer><div class="wrap">
+<p>当サイトは楽天アフィリエイトプログラムを利用しています。リンク先で寄付があった場合、運営者に紹介料が入ることがあります。寄付額・在庫・お届け時期は変わることがあるので、必ず各返礼品ページで確認してください。</p>
+<p>控除額や手続きの詳細は、総務省のふるさと納税ポータルサイトや、お住まいの自治体の案内をご確認ください。</p>
+<p>© 食べて選ぶふるさと納税</p>
+</div></footer>
+
+<button class="fab" id="fab" type="button" aria-haspopup="dialog">¥ 寄付額で探す</button>
+
+<dialog id="budget-dialog" aria-label="寄付額で探す">
+<div class="dlg-body" id="budget">
+<button class="dlg-close" id="dlg-close" type="button" aria-label="閉じる">×</button>
+<h2>寄付額で探す</h2>
+<p class="note">金額を選ぶと、その金額までの返礼品を楽天ふるさと納税で探せます。</p>
+<div class="wheel" id="wheel" role="listbox" aria-label="寄付額"></div>
+<p class="dlg-range" id="dlg-range">8,001円〜10,000円</p>
+<div class="cat-chips" id="cat-chips" role="group" aria-label="カテゴリ"></div>
+<a class="btn dlg-search" id="dlg-search" href="#" target="_blank" rel="noopener">10,000円までの食品を見る</a>
+</div>
+</dialog>
+
 <script>
-  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var t = document.querySelector(a.getAttribute('href'));
-      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
-    });
-  });
+const AFL='https://hb.afl.rakuten.co.jp/hgc/5acef99d.9197046d.5acef99e.643c911d/?pc=';
+function rakuten(kw,min,max){
+  let u='https://search.rakuten.co.jp/search/mall/'+encodeURIComponent('ふるさと納税'+(kw?' '+kw:''))+'/';
+  if(min!=null)u+='?min='+min+'&max='+max;
+  const e=encodeURIComponent(u);return AFL+e+'&m='+e;
+}
+const fmt=n=>n.toLocaleString('ja-JP');
+function chipLinks(el){el.querySelectorAll('[data-chips]').forEach(d=>{d.innerHTML='';d.dataset.chips.split('|').forEach(k=>{const a=document.createElement('a');a.href=rakuten(k);a.target='_blank';a.rel='noopener';a.textContent=k;d.appendChild(a);});});}
+chipLinks(document);
+const FOOD=[
+{icon:'🥩',t:'牛肉',s:'すき焼き・ステーキ',d:'特別な日用なら和牛のすき焼き肉やステーキ。普段使いなら「切り落とし」が量も多くて使いやすいです。',kw:['黒毛和牛 切り落とし','ステーキ','すき焼き','ハンバーグ']},
+{icon:'🍖',t:'豚肉・鶏肉',s:'食費の節約に',d:'量が多いので、日々の食費を減らしたい人向け。「小分け」で探すと、使う分だけ解凍できます。',kw:['豚肉 小分け','鶏もも','ブランド豚','ソーセージ']},
+{icon:'🐟',t:'うなぎ',s:'ストック向き',d:'国産の蒲焼は1尾ずつ真空パックのものが多く、冷凍しておけます。1尾の重さで比べると選びやすいです。',kw:['うなぎ 蒲焼 国産','うなぎ 刻み']},
+{icon:'🍚',t:'お米',s:'毎日食べるもの',d:'消費量の多い家ほどお得感があります。数か月に分けて届く定期便なら、置き場所にも困りません。',kw:['米 10kg','米 定期便','無洗米','パックご飯']},
+{icon:'🍇',t:'果物',s:'旬に届く',d:'収穫の時期に産地から直送。シャインマスカットや桃などは先行予約で、締め切りが早めです。',kw:['シャインマスカット','みかん','いちご','桃']},
+{icon:'🍰',t:'スイーツ・加工品',s:'ちょっとした楽しみ',d:'アイス、チーズケーキ、焼き菓子、コーヒーなど。冷凍のものは、届く日に冷凍庫の空きを作っておきましょう。',kw:['アイス','チーズケーキ','焼き菓子','コーヒー']},
+{icon:'📦',t:'定期便',s:'冷凍庫が小さい家に',d:'1回の寄付で何回かに分けて届きます。「1回の量×回数」で総量を比べてみてください。',kw:['定期便 肉','定期便 野菜','定期便 フルーツ']}];
+document.getElementById('food-list').innerHTML=FOOD.map(f=>
+`<h3>${f.t}<small>${f.s}</small></h3><p>${f.d}</p><div class="chips">${f.kw.map(k=>`<a href="${rakuten(k)}" target="_blank" rel="noopener">${k}</a>`).join('')}</div>`).join('');
+function row(icon,title,desc,kw){return `<div class="row-item"><span class="icon" aria-hidden="true">${icon}</span><div class="txt"><b>${title}</b><span>${desc}</span></div><a class="mini-btn" href="${rakuten(kw)}" target="_blank" rel="noopener">一覧へ</a></div>`;}
+document.getElementById('daily-list').innerHTML=
+row('🧻','トイレットペーパー・ティッシュ','まとめて届くので買い物がラクに','トイレットペーパー')+
+row('🧴','洗剤・シャンプー','詰め替えの大容量セットが多め','洗剤')+
+row('💄','スキンケア・化粧品','化粧水、美容液、オールインワンなど','化粧品 スキンケア')+
+row('🧣','タオル','今治など産地のタオルが定番','タオル');
+document.getElementById('appliance-list').innerHTML=
+row('💨','ドライヤー・美容家電','人気のものは受付再開待ちのことも','ドライヤー')+
+row('🍚','炊飯器・調理家電','返礼品のお米と一緒に選ぶ人も','炊飯器')+
+row('🧹','掃除機','コードレスのスティック型が中心','掃除機')+
+row('💻','パソコン・テレビ','寄付額が大きいので上限に余裕がある人向け','パソコン');
+const SITES=[
+{name:'楽天ふるさと納税',link:'楽天市場の購入履歴を開く ↗',href:'https://order.my.rakuten.co.jp/?l-id=order_pc_header',key:'rakuten'},
+{name:'Amazonふるさと納税',link:'Amazonの注文履歴を開く ↗',href:'https://www.amazon.co.jp/gp/css/order-history?ref_=nav_orders_first',key:'amazon'},
+{name:'Yahoo!ショッピング',link:'Yahoo!ショッピング（→注文履歴）を開く ↗',href:'https://order.yahoo.co.jp/',key:'yahoo'},
+{name:'JRE MALLふるさと納税',link:'マイページの寄付履歴を開く ↗',href:'https://www.jre-mall.com/user/mypage/donation',key:'jre'},
+{name:'その他のサイト',link:'さとふる・ふるなび など',href:'',key:'other'}];
+let saved={};try{saved=JSON.parse(localStorage.getItem('furusato-donated')||'{}');}catch(e){}
+document.getElementById('donated-fields').innerHTML=SITES.map(s=>
+`<label style="margin-top:12px">${s.name}${s.href?` <a class="hist-link" href="${s.href}" target="_blank" rel="noopener">${s.link}</a>`:` <span class="hint">${s.link}</span>`}</label>
+<div class="input-unit"><input type="number" class="donated" data-key="${s.key}" value="${saved[s.key]||''}" min="0" inputmode="numeric" aria-label="${s.name}の寄付額"><span>円</span></div>`).join('');
+
+const state={spouse:false,depA:0,depB:0,cities:0};
+function salaryDeduction(a){
+ if(a<=1625000)return 550000; if(a<=1800000)return a*0.4-100000;
+ if(a<=3600000)return a*0.3+80000; if(a<=6600000)return a*0.2+440000;
+ if(a<=8500000)return a*0.1+1100000; return 1950000;}
+function taxRate(t){if(t<=1950000)return .05;if(t<=3300000)return .10;if(t<=6950000)return .20;if(t<=9000000)return .23;if(t<=18000000)return .33;if(t<=40000000)return .40;return .45;}
+function calcLimit(){
+ const incomeYen=(parseFloat(document.getElementById('income').value)||0)*10000;
+ const socInput=document.getElementById('social').value;
+ const social=socInput===''?incomeYen*0.15:(parseFloat(socInput)||0)*10000;
+ const taxable=Math.max(0,incomeYen-salaryDeduction(incomeYen)-480000-social-(state.spouse?380000:0)-state.depA*380000-state.depB*630000);
+ const rate=taxRate(taxable), resident=taxable*0.10+5000;
+ const limit=Math.max(0,Math.floor(((resident*0.2)/(0.9-rate*1.021)+2000)/1000)*1000);
+ const donated=[...document.querySelectorAll('.donated')].reduce((s,el)=>s+(parseFloat(el.value)||0),0);
+ document.getElementById('donated-total').textContent=fmt(donated)+'円';
+ try{const o={};document.querySelectorAll('.donated').forEach(el=>{if(el.value)o[el.dataset.key]=el.value;});localStorage.setItem('furusato-donated',JSON.stringify(o));}catch(e){}
+ const remaining=Math.max(0,limit-donated);
+ document.getElementById('limit-amount').textContent=fmt(remaining);
+ const n=state.cities;
+ document.getElementById('onestop-note').textContent=n<=5?`ワンストップ特例はあと${5-n}自治体まで使えます（同じ自治体は何回でも1つ）`:'6自治体以上になったのでワンストップ特例は使えません。確定申告が必要です。';
+ return remaining;}
+function bindStepper(minusId,plusId,countId,key){document.getElementById(minusId).onclick=()=>{state[key]=Math.max(0,state[key]-1);document.getElementById(countId).textContent=state[key];calcLimit();};document.getElementById(plusId).onclick=()=>{state[key]++;document.getElementById(countId).textContent=state[key];calcLimit();};}
+bindStepper('depA-minus','depA-plus','depA-count','depA');
+bindStepper('depB-minus','depB-plus','depB-count','depB');
+bindStepper('city-minus','city-plus','city-count','cities');
+document.getElementById('spouse-no').onclick=()=>{state.spouse=false;document.getElementById('spouse-no').setAttribute('aria-pressed','true');document.getElementById('spouse-yes').setAttribute('aria-pressed','false');calcLimit();};
+document.getElementById('spouse-yes').onclick=()=>{state.spouse=true;document.getElementById('spouse-yes').setAttribute('aria-pressed','true');document.getElementById('spouse-no').setAttribute('aria-pressed','false');calcLimit();};
+['income','social'].forEach(id=>document.getElementById(id).addEventListener('input',calcLimit));
+document.querySelectorAll('.donated').forEach(el=>el.addEventListener('input',calcLimit));
+calcLimit();
+(function(){const end=new Date(2026,11,31,23,59,59);const d=Math.max(0,Math.ceil((end-new Date())/86400000));document.getElementById('days-left').textContent=d;})();
+const AMOUNTS=[3000,5000,8000,10000,12000,15000,20000,25000,30000,40000,50000,60000,80000,100000,120000,150000,200000,250000,300000];
+const CATS=[['食品','食品'],['肉','肉'],['海鮮','海鮮'],['お米','お米'],['果物','果物'],['スイーツ','スイーツ'],['日用品','日用品'],['化粧品','化粧品'],['家電','家電'],['すべて','']];
+let selAmount=10000, selCat='食品';
+const dlg=document.getElementById('budget-dialog');
+const wheel=document.getElementById('wheel');
+wheel.innerHTML=AMOUNTS.map(a=>`<button type="button" role="option" data-amount="${a}" aria-selected="${a===selAmount}">${fmt(a)}円</button>`).join('');
+const catBox=document.getElementById('cat-chips');
+catBox.innerHTML=CATS.map(([label,kw])=>`<button type="button" data-kw="${kw}" aria-pressed="${kw===selCat}">${label}</button>`).join('');
+function updateDlg(){
+ const i=AMOUNTS.indexOf(selAmount), prev=i>0?AMOUNTS[i-1]:0;
+ document.getElementById('dlg-range').textContent=prev===0?`〜${fmt(selAmount)}円`:`${fmt(prev+1)}円〜${fmt(selAmount)}円`;
+ wheel.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.amount===selAmount));
+ catBox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kw===selCat));
+ const label=selCat===''?'返礼品':selCat;
+ const a=document.getElementById('dlg-search');
+ a.href=rakuten(selCat,prev===0?1:prev+1,selAmount);
+ a.textContent=`${fmt(selAmount)}円までの${label}を見る`;}
+wheel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;selAmount=+b.dataset.amount;updateDlg();});
+catBox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;selCat=b.dataset.kw;updateDlg();});
+function openDlg(amount){if(amount){selAmount=AMOUNTS.find(a=>a>=amount)||300000;}updateDlg();dlg.showModal();}
+document.getElementById('fab').onclick=()=>openDlg();
+document.getElementById('nav-budget').addEventListener('click',e=>{e.preventDefault();openDlg();});
+document.getElementById('search-by-limit').onclick=()=>openDlg(calcLimit());
+document.getElementById('dlg-close').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+updateDlg();
 </script>
 </body>
 </html>
