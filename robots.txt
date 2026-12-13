@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beeyan0303.github.io/tabete-furusato/sitemap.xml
